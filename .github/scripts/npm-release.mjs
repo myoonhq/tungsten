@@ -211,6 +211,8 @@ function prepare() {
   });
 }
 
+const skillPath = "skills/tungsten-forms/SKILL.md";
+
 export function validatePack(pack, manifest) {
   if (
     pack.name !== packageName ||
@@ -225,6 +227,7 @@ export function validatePack(pack, manifest) {
     "README.md",
     "LICENSE",
     "dist/index.js",
+    ...(manifest.files?.includes(skillPath) ? [skillPath] : []),
   ]) {
     if (!files.has(required))
       throw new Error(`Missing package file: ${required}`);
@@ -323,7 +326,7 @@ export function anonymousEnvironment(source, directory) {
   return env;
 }
 
-async function consumer(spec) {
+async function consumer(spec, archive) {
   const manifest = JSON.parse(readFileSync("package.json", "utf8"));
   const dir = mkdtempSync(resolve(tmpdir(), "tungsten-npm-consumer-"));
   try {
@@ -393,6 +396,28 @@ async function consumer(spec) {
     );
     if (installed.version !== manifest.version)
       throw new Error("Installed unexpected version");
+
+    // Historical packages predate Agent Skills. Check the actual installed
+    // examples alongside the public consumer without executing sample code.
+    if (manifest.files?.includes(skillPath)) {
+      const skill = readFileSync(
+        resolve(dir, "node_modules", packageName, skillPath),
+        "utf8",
+      );
+      if (skill !== run("tar", ["-xOf", archive, "package/" + skillPath]))
+        throw new Error("Installed skill differs from verified tarball");
+      const examples = [...skill.matchAll(/^```(tsx?)\n([\s\S]*?)^```$/gm)];
+      if (
+        !examples.some(([, lang]) => lang === "tsx") ||
+        !examples.some(([, lang]) => lang === "ts")
+      )
+        throw new Error(
+          "Expected form and controller examples in tungsten-forms",
+        );
+      examples.forEach(([, lang, code], i) =>
+        writeFileSync(resolve(dir, "skill-" + i + "." + lang), code),
+      );
+    }
     writeFileSync(
       resolve(dir, "index.html"),
       '<div id="root"></div><script type="module" src="/main.tsx"></script>',
@@ -418,7 +443,7 @@ createRoot(document.getElementById('root')!).render(<><Tungsten schema={schema}/
           noEmit: true,
           types: ["vite/client"],
         },
-        include: ["main.tsx"],
+        include: ["main.tsx", "skill-*.ts", "skill-*.tsx"],
       }),
     );
     writeFileSync(
@@ -628,10 +653,10 @@ if (
   else if (command === "pack") pack();
   else if (command === "consumer") {
     const record = JSON.parse(readFileSync("npm-release/release.json", "utf8"));
+    const archive = resolve("npm-release", record.filename);
     await consumer(
-      process.argv[3] === "registry"
-        ? record.version
-        : resolve("npm-release", record.filename),
+      process.argv[3] === "registry" ? record.version : archive,
+      archive,
     );
   } else if (command === "publish") await publish();
   else throw new Error("Expected prepare, pack, consumer or publish");

@@ -347,6 +347,16 @@ test("packed publication must contain public exports and runtime assets, without
     },
   };
   validatePack(packed, pkg);
+  const skill = "skills/tungsten-forms/SKILL.md";
+  const current = { ...pkg, files: [skill] };
+  assert.throws(
+    () => validatePack(packed, current),
+    /Missing package file: skills/,
+  );
+  validatePack(
+    { ...packed, files: [...packed.files, { path: skill }] },
+    current,
+  );
   assert.throws(
     () =>
       validatePack(
