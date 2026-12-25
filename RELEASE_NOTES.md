@@ -1,15 +1,11 @@
-## 1.0.0-Q.3
+## 1.0.0-Q.4
 
 ### Added
 
-- add color profiles and match Sprout to website palettes
-
-### Fixes
-
-- explain invalid file settings and nested errors
-- unify editor controls and draft validation
+- Include the optional MIT-licensed tungsten-forms skill and its React examples in the package.
+- Publish Markdown guides and an llms.txt index alongside the website documentation.
 
 ### Updated
 
-- wait for preview readiness after reload
-- Use the built-in Sprout profile throughout the website.
+- Explain project-local skill installation, React peer dependencies, controller reset and autosave behavior.
+- Clarify native renderer registration and improve package discovery metadata.

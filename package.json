@@ -1,7 +1,7 @@
 {
   "name": "@myoon/tungsten",
-  "version": "1.0.0-Q.3",
-  "description": "Installable Tungsten React integration with Tungsten, Bootstrap and Material designs.",
+  "version": "1.0.0-Q.4",
+  "description": "Schema-driven React form engine and visual editor with portable JSON schemas, conditional rules, validation and repeaters powered by Rust and WebAssembly.",
   "license": "AGPL-3.0-only",
   "type": "module",
   "repository": {
@@ -24,6 +24,7 @@
     "CONTRIBUTING.md",
     "design/bootstrap/README.md",
     "design/material/README.md",
+    "skills/tungsten-forms/SKILL.md",
     "CHANGELOG.md"
   ],
   "exports": {
@@ -124,5 +125,17 @@
       "optional": true
     }
   },
+  "homepage": "https://tungsten.myoon.sk/",
+  "keywords": [
+    "react",
+    "forms",
+    "form-engine",
+    "schema-driven",
+    "form-builder",
+    "validation",
+    "conditional-logic",
+    "webassembly",
+    "rust"
+  ],
   "packageManager": "pnpm@10.17.1"
 }

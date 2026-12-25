@@ -1,7 +1,41 @@
-# Tungsten
+# Tungsten Form Engine
 
 Deterministic schema-driven forms, powered by a Rust/WASM engine and rendered
-through React. Install the `@myoon/tungsten` package in your React application.
+through React. Use the visual editor or write portable JSON for conditional
+validation, groups and repeating sections. Ordinary worker edits return the
+affected fields. See [how it works](https://tungsten.myoon.sk/documentation/core/)
+and [measured browser workloads](https://tungsten.myoon.sk/documentation/support/).
+
+## Coding agents
+
+Read the [Markdown guide](https://tungsten.myoon.sk/documentation/index.md)
+or [chapter index](https://tungsten.myoon.sk/llms.txt) without JavaScript.
+The [tungsten-forms skill](skills/tungsten-forms/SKILL.md) ships with the package.
+Only SKILL.md and the examples inside it are MIT-licensed. Tungsten itself
+remains available under AGPL-3.0-only or separate commercial terms.
+
+After installing the package, review the file. To opt in, run the command
+for your client from the project root. If the skill directory exists, the
+command stops before copying. Compare any existing customizations manually.
+
+**Codex**
+
+```sh
+mkdir -p .agents/skills &&
+  mkdir .agents/skills/tungsten-forms &&
+  cp node_modules/@myoon/tungsten/skills/tungsten-forms/SKILL.md .agents/skills/tungsten-forms/
+```
+
+**Claude Code**
+
+```sh
+mkdir -p .claude/skills &&
+  mkdir .claude/skills/tungsten-forms &&
+  cp node_modules/@myoon/tungsten/skills/tungsten-forms/SKILL.md .claude/skills/tungsten-forms/
+```
+
+Start a new session and request tungsten-forms. Installing the npm dependency
+alone does not activate the skill.
 
 ## Install
 
@@ -9,7 +43,7 @@ through React. Install the `@myoon/tungsten` package in your React application.
 npm install @myoon/tungsten
 ```
 
-React 18.3 or 19 is a peer dependency.
+React and React DOM 18.3 or 19 are peer dependencies.
 Public packages are distributed through npm.
 
 The default installation initially provides a qualification release during public testing, then follows stable releases.
@@ -167,7 +201,7 @@ import './ocean.css'
 
 This example changes accents and actions while retaining Sprout's surfaces and
 state colors. To replace the whole palette, use the light/dark token blocks at the
-start of [the Sprout stylesheet](https://github.com/myoonhq/tungsten/blob/1.0.0-Q.3/design/tungsten/src/tungsten.css)
+start of [the Sprout stylesheet](https://github.com/myoonhq/tungsten/blob/1.0.0-Q.4/design/tungsten/src/tungsten.css)
 as your template. Override `--tg-color-*` and `--tg-shadow-*` on **each rendered
 `.tg-root` and `.te-root`**, rather than a surrounding wrapper. Editor `--te-*`
 tokens derive from those form tokens, so settings, selection and preview stay
